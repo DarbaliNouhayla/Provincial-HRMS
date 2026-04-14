@@ -1,0 +1,167 @@
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f3f6fa;
+  margin: 0;
+}
+
+.dashboard-container {
+  display: flex;
+}
+
+.sidebar {
+  width: 230px;
+  background: linear-gradient(180deg, #1d3557, #457b9d);
+  color: #fff;
+  min-height: 100vh;
+  padding: 20px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.sidebar .profile {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sidebar .profile img {
+  width: 70px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+.logo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.profile-upload img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  cursor: pointer;
+  object-fit: cover;
+  border: 2px solid #fff;
+  transition: transform 0.2s;
+}
+
+.profile-upload img:hover {
+  transform: scale(1.05);
+}
+
+
+.sidebar nav a {
+  display: block;
+  padding: 12px 20px;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.sidebar nav a:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.sidebar .badge {
+  background: #e63946;
+  color: #fff;
+  border-radius: 10px;
+  padding: 2px 6px;
+  font-size: 12px;
+  float: right;
+}
+
+.main-content {
+  margin-left: 230px;
+  padding: 20px;
+  flex-grow: 1;
+}
+
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.topbar input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(400px,1fr));
+  gap: 20px;
+}
+
+/* Card styling */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Make calendar span 2 columns */
+.calendar-card {
+  grid-column: span 2;
+}
+
+.status.completed { color: green; }
+.status.inactive { color: gray; }
+.status.progress { color: orange; }
+.status.denied { color: red; }
+
+/* Calendar styling */
+.calendar {
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  padding: 1rem;
+  font-family: sans-serif;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.calendar-header button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.calendar-weekdays, .calendar-dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.calendar-weekdays div {
+  font-weight: bold;
+  color: #666;
+  padding: 0.5rem 0;
+}
+
+.calendar-dates div {
+  padding: 0.75rem 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.calendar-dates div:hover {
+  background: #f0f0f0;
+}
+
+.calendar-dates .today {
+  background: #4f46e5;
+  color: #fff;
+  font-weight: bold;
+}

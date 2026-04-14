@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports - Employee Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="h2">
+            <i class="fas fa-chart-bar"></i> Reports
+        </h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Employees by Department</h5>
+                <p class="card-text">Generate a comprehensive report showing all employees organized by their departments.</p>
+                <a href="{% url 'export_employees_by_department' %}" class="btn btn-primary">
+                    <i class="fas fa-download"></i> Download PDF
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-calendar-alt fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Leave Calendar</h5>
+                <p class="card-text">View all approved leaves (both exceptional and annual) in a calendar format.</p>
+                <a href="{% url 'export_leave_calendar' %}" class="btn btn-success">
+                    <i class="fas fa-download"></i> Download PDF
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-file-medical fa-3x text-warning mb-3"></i>
+                <h5 class="card-title">Active Medical Certificates</h5>
+                <p class="card-text">Report of all currently active medical certificates with employee details.</p>
+                <a href="{% url 'export_active_medical_certificates' %}" class="btn btn-warning">
+                    <i class="fas fa-download"></i> Download PDF
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-building fa-3x text-info mb-3"></i>
+                <h5 class="card-title">Department Report</h5>
+                <p class="card-text">Detailed report of all departments with statistics and employee counts.</p>
+                <a href="{% url 'export_departments_report' %}" class="btn btn-info">
+                    <i class="fas fa-download"></i> Download PDF
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-line fa-3x text-secondary mb-3"></i>
+                <h5 class="card-title">Employee List Report</h5>
+                <p class="card-text">Complete list of all employees with their basic information and contact details.</p>
+                <a href="{% url 'export_employees_report' %}" class="btn btn-secondary">
+                    <i class="fas fa-download"></i> Download PDF
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

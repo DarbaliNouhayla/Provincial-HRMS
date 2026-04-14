@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link href="{% static 'css/dash.css' %}" rel="stylesheet">
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="profile">
+      <div class="logo">
+    <!-- Uploadable profile image -->
+    <label for="profileUpload" class="profile-upload">
+      <img id="profilePreview" src="{% static 'img/default-profile.png' %}" alt="Profile">
+    </label>
+    <input type="file" id="profileUpload" accept="image/*" style="display: none;">
+  </div>
+      <h4>{{ user.username }}</h4>
+      <h4>{{ user.get_full_name }}</h4>
+    {% if user.employee %}
+      <p style="margin: 5px 0; font-size: 14px; color: #ddd;">
+        <strong>PPR:</strong> {{ user.employee.ppr }}<br>
+        <strong>Department:</strong> {{ user.employee.department.name }}<br>
+        <strong>Role:</strong> {{ user.employee.role }}
+      </p>
+    {% endif %}
+    </div>
+    <nav>
+      <a href="{% url 'dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a href="#calendar-section"><i class="fas fa-calendar"></i> Calendar</a>
+      <a href="{% url 'reports' %}"><i class="fas fa-chart-bar"></i> Reports</a>
+      <form method="post" action="{% url 'logout' %}" style="margin:0; padding:0;">
+    {% csrf_token %}
+    <button type="submit" class="nav-link" 
+            style="background:none; border:none; width:100%; text-align:left; padding:12px 20px; color:#fff; display:flex; align-items:center; cursor:pointer;">
+        <i class="fas fa-sign-out-alt me-2"></i> Logout
+    </button>
+</form>
+      
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <input type="text" placeholder="Search...">
+    </div>
+
+    <!-- Grid layout -->
+    <div class="grid">
+
+      <!-- Quick Actions -->
+      <div class="card comments">
+        <h5>Quick Actions</h5>
+        {% if user.employee.role in 'ADMIN,MANAGER' %}
+          <a href="{% url 'employee_create' %}" class="btn btn-success w-100 mb-2">
+            <i class="fas fa-user-plus"></i> Add New Employee
+          </a>
+          <a href="{% url 'department_create' %}" class="btn btn-info w-100 mb-2">
+            <i class="fas fa-building"></i> Add Department
+          </a>
+        {% endif %}
+        <a href="{% url 'exceptional_leave_create' %}" class="btn btn-warning w-100 mb-2">
+          <i class="fas fa-calendar-plus"></i> Request Exceptional Leave
+        </a>
+        <a href="{% url 'annual_leave_create' %}" class="btn btn-primary w-100 mb-2">
+          <i class="fas fa-calendar-plus"></i> Request Annual Leave
+        </a>
+        <a href="{% url 'medical_certificate_create' %}" class="btn btn-secondary w-100">
+          <i class="fas fa-file-medical"></i> Add Medical Certificate
+        </a>
+      </div>
+
+
+      
+
+      <!-- Recent Employees -->
+      <div class="card orders">
+        <h5>Recent Employees</h5>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Department</th>
+              <th>PPR</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for employee in recent_employees %}
+            <tr>
+              <td>{{ employee.get_full_name }}</td>
+              <td>{{ employee.department.name }}</td>
+              <td>{{ employee.ppr }}</td>
+              <td>{{ employee.role }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+
+      <!-- Chart -->
+      <div class="card chart-card">
+        <canvas id="ordersChart"></canvas>
+      </div>
+
+      <!-- Calendar (moved to bottom and spans 2 columns) -->
+      <div class="card calendar-card" id="calendar-section">
+        <div class="calendar">
+          <div class="calendar-header">
+            <button id="prevMonth">‹</button>
+            <span id="monthYear"></span>
+            <button id="nextMonth">›</button>
+          </div>
+          <div class="calendar-body">
+            <div class="calendar-weekdays">
+              <div>Sun</div>
+              <div>Mon</div>
+              <div>Tue</div>
+              <div>Wed</div>
+              <div>Thu</div>
+              <div>Fri</div>
+              <div>Sat</div>
+            </div>
+            <div class="calendar-dates" id="calendarDates"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+var ctx = document.getElementById('ordersChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['Week 1','Week 2','Week 3','Week 4'],
+    datasets: [{
+      label: 'Orders',
+      data: [12, 19, 3, 5],
+      backgroundColor: ['#e63946','#457b9d','#f4a261','#2a9d8f']
+    }]
+  },
+});
+</script>
+
+<!-- Calendar Script -->
+<script>
+const monthYear = document.getElementById("monthYear");
+const calendarDates = document.getElementById("calendarDates");
+const prevMonthBtn = document.getElementById("prevMonth");
+const nextMonthBtn = document.getElementById("nextMonth");
+
+let date = new Date();
+
+function renderCalendar() {
+  const year = date.getFullYear();
+  const month = date.getMonth();
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const lastDate = new Date(year, month + 1, 0).getDate();
+
+  const months = [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+  ];
+
+  monthYear.textContent = `${months[month]} ${year}`;
+  calendarDates.innerHTML = "";
+
+  // Empty slots before first day
+  for (let i = 0; i < firstDay; i++) {
+    calendarDates.innerHTML += `<div></div>`;
+  }
+
+  // Dates
+  for (let day = 1; day <= lastDate; day++) {
+    const isToday =
+      day === new Date().getDate() &&
+      month === new Date().getMonth() &&
+      year === new Date().getFullYear();
+
+    calendarDates.innerHTML += `<div class="${isToday ? "today" : ""}">${day}</div>`;
+  }
+}
+
+prevMonthBtn.addEventListener("click", () => {
+  date.setMonth(date.getMonth() - 1);
+  renderCalendar();
+});
+
+nextMonthBtn.addEventListener("click", () => {
+  date.setMonth(date.getMonth() + 1);
+  renderCalendar();
+});
+
+renderCalendar();
+
+
+
+document.getElementById("profileUpload").addEventListener("change", function(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById("profilePreview").src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+
+</script>
+{% endblock %}
